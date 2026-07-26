@@ -1,5 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Bell, ChevronRight, Menu, Search, User, Pill } from "lucide-react";
+import {
+  Bell,
+  ChevronRight,
+  FolderHeart,
+  Menu,
+  Search,
+  Stethoscope,
+  TestTube,
+  User,
+  Pill,
+} from "lucide-react";
 import { toast } from "sonner";
 import { TabBar } from "@/components/tab-bar";
 import { Screen } from "@/components/app-bar";
@@ -26,9 +36,9 @@ export const Route = createFileRoute("/")({
 });
 
 const quickActions = [
-  { label: "Lab Tests", tint: "bg-tint-blue" },
-  { label: "Doctor Consult", tint: "bg-tint-amber" },
-  { label: "Health Records", tint: "bg-tint-mint" },
+  { label: "Lab Tests", tint: "bg-tint-blue", icon: TestTube },
+  { label: "Doctor Consult", tint: "bg-tint-amber", icon: Stethoscope },
+  { label: "Health Records", tint: "bg-tint-mint", icon: FolderHeart },
 ];
 
 function Index() {
@@ -80,11 +90,11 @@ function Index() {
           onClick={() => navigate({ to: "/medicines" })}
           className="press flex w-full items-center gap-3 rounded-card bg-primary-50 p-4 text-left"
         >
-          <MedicineBagArt className="size-[76px] shrink-0 text-primary-400" />
+          <MedicineBagArt className="size-[68px] shrink-0 text-primary-400" />
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-2">
               <Pill size={18} strokeWidth={1.75} className="text-primary-900" />
-              <span className="font-display text-[22px] leading-7 font-bold text-primary-900">
+              <span className="font-display text-[21px] leading-7 font-bold whitespace-nowrap text-primary-900">
                 Order Medicine
               </span>
             </span>
@@ -106,7 +116,7 @@ function Index() {
               className={`press flex h-[92px] flex-col items-start justify-end gap-1 rounded-card p-3 text-left ${a.tint}`}
             >
               <span className="flex size-7 items-center justify-center rounded-full bg-surface/70 text-text">
-                <Pill size={16} strokeWidth={1.75} />
+                <a.icon size={16} strokeWidth={1.75} />
               </span>
               <span className="text-[12px] leading-4 font-medium text-text">{a.label}</span>
             </button>
